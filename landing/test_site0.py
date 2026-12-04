@@ -615,10 +615,11 @@ class QuickBooksPagesTests(SimpleTestCase):
                     self.assertIn('Settings &gt; Integrations &gt; QuickBooks', html)
                     self.assertIn('href="seymy://settings/integrations/quickbooks"', html)
 
-    def test_disconnect_confirms_without_deletion(self):
+    def test_disconnect_page_is_neutral_and_deletes_nothing(self):
         html = self.client.get('/quickbooks/disconnect', secure=True).content.decode()
-        self.assertIn('QuickBooks is disconnected from Seymy. Your data is not deleted.', html)
-        self.assertIn('To reconnect', html)
+        self.assertIn('If you disconnected Seymy from QuickBooks, the sync stops. Your data is not deleted.', html)
+        self.assertIn('To check the connection or reconnect, open Seymy &gt; Settings &gt; Integrations &gt; QuickBooks.', html)
+        self.assertNotIn('is disconnected', html)
 
     def test_download_link_only_when_configured(self):
         with self.settings(SITE_DOWNLOAD_URL=''):
