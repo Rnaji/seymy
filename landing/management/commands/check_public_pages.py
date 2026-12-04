@@ -1,7 +1,7 @@
 """
 Publication gate, run by build.sh before every deploy.
 
-Renders the public pages (/, /privacy, /terms, /sms-test-consent) and fails while any
+Renders the public pages (/, /privacy, /terms, /sms-test-consent, /quickbooks/…) and fails while any
 "À FOURNIR" placeholder remains, so a build with unfinished legal pages
 never goes live: Render keeps serving the current deploy when a build fails.
 """
@@ -15,6 +15,9 @@ PAGES = {
     '/privacy': public.privacy,
     '/terms': public.terms,
     '/sms-test-consent': public.sms_test_consent,
+    '/quickbooks/launch': public.quickbooks_launch,
+    '/quickbooks/connect': public.quickbooks_connect,
+    '/quickbooks/disconnect': public.quickbooks_disconnect,
 }
 MARKERS = ('data-todo', 'À FOURNIR')
 

@@ -8,6 +8,7 @@ from django.conf import settings
 from django.http import HttpResponseGone
 from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
+from django.views.decorators.http import require_http_methods
 
 from .demo_estimate import TALK_ESTIMATE_CONTEXT
 from .download import PILOT_NOTE, download_cta
@@ -53,6 +54,39 @@ def sms_test_consent(request):
     served from public_root/assets/.
     """
     return render(request, 'landing/legal/sms_test_consent.html', {'page': 'sms-test-consent'})
+
+
+# QuickBooks Online pages registered with Intuit (Launch, Connect/Reconnect,
+# Disconnect). Static and informational: no form, no action, no query
+# parameter echoed, no cookie, never cached. The OAuth flow itself runs in the
+# Seymy app and API, never on this website.
+QUICKBOOKS_APP_URL = 'seymy://settings/integrations/quickbooks'
+
+
+def _quickbooks_page(request, template):
+    response = render(request, template, {
+        'page': 'quickbooks',
+        'app_url': QUICKBOOKS_APP_URL,
+        'download': download_cta(),
+    })
+    response['Cache-Control'] = 'no-cache, no-store'
+    response['Pragma'] = 'no-cache'
+    return response
+
+
+@require_http_methods(['GET', 'HEAD'])
+def quickbooks_launch(request):
+    return _quickbooks_page(request, 'landing/quickbooks/launch.html')
+
+
+@require_http_methods(['GET', 'HEAD'])
+def quickbooks_connect(request):
+    return _quickbooks_page(request, 'landing/quickbooks/connect.html')
+
+
+@require_http_methods(['GET', 'HEAD'])
+def quickbooks_disconnect(request):
+    return _quickbooks_page(request, 'landing/quickbooks/disconnect.html')
 
 
 def retired_funnel(request):

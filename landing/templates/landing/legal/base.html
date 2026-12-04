@@ -23,7 +23,7 @@
   <main id="legal-content" class="legal-main">
     <article class="legal-card">
       <header class="legal-intro">
-        <p class="legal-eyebrow">Legal</p>
+        <p class="legal-eyebrow">{% block eyebrow %}Legal{% endblock %}</p>
         <h1 class="legal-title">{% block heading %}{% endblock %}</h1>
         {% block updated %}<p class="legal-updated">Effective date: {% include "landing/legal/effective_date.html" %}</p>{% endblock %}
       </header>

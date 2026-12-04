@@ -1,0 +1,9 @@
+{% extends "landing/legal/base.html" %}
+{% comment %}
+  QuickBooks Online pages registered with Intuit. Informational only: no form,
+  no action, nothing from the request is shown. Connecting and disconnecting
+  happen in the Seymy app.
+{% endcomment %}
+{% block eyebrow %}QuickBooks Online{% endblock %}
+{% block updated %}{% endblock %}
+{% block related %}<a href="{% url 'privacy' %}#quickbooks">Privacy Policy →</a> <a href="{% url 'terms' %}#quickbooks">Terms &amp; Conditions →</a>{% endblock %}
