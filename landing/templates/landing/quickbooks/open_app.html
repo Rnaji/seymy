@@ -1,0 +1,6 @@
+      <section class="legal-section" aria-labelledby="qb-open">
+        <h2 id="qb-open">Open Seymy</h2>
+        <p><a href="{{ app_url }}" class="legal-button" data-open-app>Open Seymy</a></p>
+        <p>If the app does not open, open Seymy &gt; Settings &gt; Integrations &gt; QuickBooks.</p>
+        {% if download %}<p>Don’t have the app yet? <a href="{{ download.url }}" rel="noopener" data-download-cta>{{ download.label }}</a></p>{% endif %}
+      </section>

@@ -9,7 +9,10 @@ from django.urls import NoReverseMatch, URLPattern, URLResolver, get_resolver, r
 
 TOKEN = 'abcDEF123_-xyz'
 
-PUBLIC_PAGES = ['/', '/privacy', '/terms', '/sms-test-consent']
+PUBLIC_PAGES = ['/', '/privacy', '/terms', '/sms-test-consent',
+                '/quickbooks/launch', '/quickbooks/connect', '/quickbooks/disconnect']
+
+QUICKBOOKS_PAGES = ['/quickbooks/launch', '/quickbooks/connect', '/quickbooks/disconnect']
 
 RETIRED_FUNNEL_PATHS = [
     '/start',
@@ -592,6 +595,62 @@ class PublicationReadinessTests(SimpleTestCase):
                 self.assertNotIn('À FOURNIR', html)
 
 
+class QuickBooksPagesTests(SimpleTestCase):
+    """Launch, Connect/Reconnect and Disconnect URLs registered with Intuit."""
+
+    def test_pages_are_200_uncached_and_set_no_cookie(self):
+        for path in QUICKBOOKS_PAGES:
+            for variant in (path, path + '/'):
+                with self.subTest(path=variant):
+                    response = self.client.get(variant + '?realmId=<b>x</b>&state=evil', secure=True)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response['Cache-Control'], 'no-cache, no-store')
+                    self.assertEqual(response['Pragma'], 'no-cache')
+                    self.assertEqual(len(response.cookies), 0)
+                    self.assertNotIn('Set-Cookie', str(response.serialize_headers()))
+                    html = response.content.decode()
+                    self.assertNotIn('<form', html)
+                    self.assertNotIn('evil', html)
+                    self.assertNotIn('realmId', html)
+                    self.assertIn('Settings &gt; Integrations &gt; QuickBooks', html)
+                    self.assertIn('href="seymy://settings/integrations/quickbooks"', html)
+
+    def test_disconnect_confirms_without_deletion(self):
+        html = self.client.get('/quickbooks/disconnect', secure=True).content.decode()
+        self.assertIn('QuickBooks is disconnected from Seymy. Your data is not deleted.', html)
+        self.assertIn('To reconnect', html)
+
+    def test_download_link_only_when_configured(self):
+        with self.settings(SITE_DOWNLOAD_URL=''):
+            html = self.client.get('/quickbooks/launch', secure=True).content.decode()
+        self.assertNotIn('data-download-cta', html)
+        with self.settings(SITE_DOWNLOAD_URL='https://apps.example.com/seymy'):
+            html = self.client.get('/quickbooks/connect', secure=True).content.decode()
+        self.assertIn('href="https://apps.example.com/seymy"', html)
+
+    def test_only_get_and_head(self):
+        for path in QUICKBOOKS_PAGES:
+            with self.subTest(path=path):
+                self.assertEqual(self.client.head(path, secure=True).status_code, 200)
+                self.assertEqual(self.client.post(path, secure=True).status_code, 405)
+
+    def test_trace_is_rejected_site_wide(self):
+        for path in ['/', '/privacy', *QUICKBOOKS_PAGES]:
+            for method in ('TRACE', 'TRACK'):
+                with self.subTest(path=path, method=method):
+                    self.assertEqual(self.client.generic(method, path, secure=True).status_code, 405)
+
+    def test_legal_pages_describe_quickbooks(self):
+        privacy = self.client.get('/privacy', secure=True).content.decode()
+        terms = self.client.get('/terms', secure=True).content.decode()
+        for html in (privacy, terms):
+            self.assertIn('id="quickbooks"', html)
+            self.assertIn('Intuit', html)
+        self.assertIn('No QuickBooks data is sent to AI models, and none is used to train AI models.', privacy)
+        self.assertIn('stored encrypted', privacy)
+        self.assertIn('QuickBooks Online sync is included in the plan', terms)
+
+
 class RetiredRouteTests(SimpleTestCase):
     def test_old_funnel_redirects_home(self):
         for path in RETIRED_FUNNEL_PATHS:
@@ -630,7 +689,7 @@ class RetiredRouteTests(SimpleTestCase):
 class RoutingSurfaceTests(SimpleTestCase):
     def test_every_route_is_served_by_the_public_module(self):
         patterns = list(_all_patterns())
-        self.assertEqual(len(patterns), 6)
+        self.assertEqual(len(patterns), 9)
         for pattern in patterns:
             with self.subTest(route=str(pattern.pattern)):
                 self.assertEqual(pattern.callback.__module__, 'landing.public')
