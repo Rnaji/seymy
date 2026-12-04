@@ -654,7 +654,9 @@ class QuickBooksPagesTests(SimpleTestCase):
             self.assertIn('Automatic, Manual or Off', html)
             self.assertIn('revokes its authorization with Intuit', html)
             self.assertIn('It reads nothing else.', html)
-            self.assertIn('validation Rachid / juriste', html)
+            self.assertNotIn('validation Rachid / juriste', html)
+            self.assertIn('When available, sync sends information one way', html)
+            self.assertIn('When available, Seymy reads from QuickBooks Online', html)
 
 
 class RetiredRouteTests(SimpleTestCase):
