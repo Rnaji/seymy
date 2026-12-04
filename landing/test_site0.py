@@ -647,8 +647,14 @@ class QuickBooksPagesTests(SimpleTestCase):
             self.assertIn('id="quickbooks"', html)
             self.assertIn('Intuit', html)
         self.assertIn('No QuickBooks data is sent to AI models, and none is used to train AI models.', privacy)
-        self.assertIn('stored encrypted', privacy)
-        self.assertIn('QuickBooks Online sync is included in the plan', terms)
+        self.assertIn('Access tokens, refresh tokens and the QuickBooks company identifier (realmID) are stored encrypted.', privacy)
+        self.assertIn('QuickBooks Online integration is included in your Seymy subscription. '
+                      'A separate QuickBooks Online subscription is required.', terms)
+        for html in (privacy, terms):
+            self.assertIn('Automatic, Manual or Off', html)
+            self.assertIn('revokes its authorization with Intuit', html)
+            self.assertIn('It reads nothing else.', html)
+            self.assertIn('validation Rachid / juriste', html)
 
 
 class RetiredRouteTests(SimpleTestCase):

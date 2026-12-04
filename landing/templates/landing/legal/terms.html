@@ -20,7 +20,7 @@
           <li><strong>Miss Seymy</strong>, an AI assistant that answers your business phone line, takes your customers’ requests and puts them in front of you. She does not book appointments or make commitments on your behalf.</li>
           <li>Help preparing estimates and invoices, by voice or by typing, for you to review.</li>
           <li>Optional online payments from your customers through Stripe.</li>
-          <li>Optional sync to QuickBooks Online, off until you turn it on.</li>
+          <li>An optional QuickBooks Online integration, off until you turn it on.</li>
         </ul>
         <p>Seymy prepares drafts with AI. Drafts can be wrong. Nothing is sent to your customer until you review and approve it.</p>
       </section>
@@ -32,7 +32,7 @@
           <li>The plan includes one user, the account owner, and 500 Miss Seymy call minutes each month, on monthly and annual plans.</li>
           <li>Each additional user is a paid seat: <strong>$25 per month</strong>, or <strong>$250 per year</strong> on the annual plan. Seymy shows you the price and any prorated amount, and you confirm, before a seat is added.</li>
           <li>A dedicated Seymy business number and a managed business email are included. There is no setup or activation fee.</li>
-          <li>QuickBooks Online sync is included in the plan, subject to the cost of Intuit’s API for Seymy. If that cost changes, we may change this, with notice as described in these Terms.</li>
+          <li>QuickBooks Online integration is included in your Seymy subscription. A separate QuickBooks Online subscription is required.</li>
         </ul>
         <p>These Terms do not by themselves establish a paid subscription or guarantee access to the application. Any paid service is governed by the applicable subscription terms presented at purchase.</p>
         <p>Your subscription renews automatically at the end of each monthly or annual period until you cancel. Applicable taxes and fees, if any, are shown before you pay. If a payment fails, our payment processor may retry it, and access to the paid service is suspended until the payment succeeds.</p>
@@ -52,10 +52,11 @@
         <h2 id="tc-quickbooks">QuickBooks Online</h2>
         {% comment %}À valider par Rachid / juriste: the marker below blocks publication until then.{% endcomment %}<p>{% include "landing/partials/todo.html" with what="validation Rachid / juriste de la section QuickBooks Online des Terms" %}</p>
         <ul class="legal-list">
-          <li>Sync with QuickBooks Online is optional and off by default. You turn it on by connecting a QuickBooks Online company from the Seymy app and authorizing Seymy with Intuit.</li>
-          <li>Sync goes one way, from Seymy to QuickBooks Online: customers, estimates, invoices, deposits, payments and refunds.</li>
-          <li>You can disconnect at any time from the Seymy app or from QuickBooks. Disconnecting stops the sync; it does not delete your data in Seymy or in QuickBooks.</li>
-          <li>QuickBooks Online is provided by Intuit Inc., a third party, under its own terms. You are responsible for your QuickBooks subscription and for your accounting and tax records.</li>
+          <li>The QuickBooks Online integration is optional and off by default. To turn it on, you connect a QuickBooks Online company from the Seymy app and authorize Seymy with Intuit.</li>
+          <li>When it is on, Seymy sends information one way, from Seymy to QuickBooks Online: customers, estimates, invoices, deposits, payments and refunds. For each of these categories you choose Automatic, Manual or Off. In Manual, nothing is sent until you send it, one record at a time or in a batch. You control what is sent.</li>
+          <li>Seymy reads from QuickBooks Online only what is strictly necessary to match records, to avoid duplicates and find the right record, and to make sure the same record is not sent twice. It reads nothing else.</li>
+          <li>You can disconnect at any time. When you disconnect, Seymy revokes its authorization with Intuit and deletes the stored access and refresh tokens. Information already sent and its history are not deleted, in Seymy or in QuickBooks.</li>
+          <li>QuickBooks Online is provided by Intuit Inc., a third party, under its own terms. You are responsible for your QuickBooks Online subscription and for your accounting and tax records.</li>
         </ul>
         <p>How we handle QuickBooks data is described in our <a href="{% url 'privacy' %}#quickbooks">Privacy Policy</a>.</p>
       </section>
