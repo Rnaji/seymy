@@ -106,6 +106,15 @@ class V11ContentTests(SimpleTestCase):
                          ['$99/month', '$990/year', '$179/month', '$477/quarter', '$1,668/year'])
         self.assertEqual([e['minutes'] for e in ctx['minutes_examples']], [300, 400, 500, 700])
 
+    def test_feature_names_and_taglines(self):
+        for text in ['Receptionist', 'Assistant', 'Never miss a customer.', 'Never take notes again.',
+                     'Create quotes just by talking.', 'Reply to emails and texts in seconds.',
+                     'Manage your crew effortlessly.', 'Homework']:
+            with self.subTest(text=text):
+                self.assertIn(text, self.html)
+        self.assertIn('<span class="hero-blue">Smart</span> <span class="hero-rose">Quote</span>', self.html)
+        self.assertIn('<span class="hero-blue">Get</span> <span class="hero-rose">Paid</span>', self.html)
+
     def test_grid_is_frozen_on_the_2026_12_23_values(self):
         from . import pricing
         self.assertEqual(

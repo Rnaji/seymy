@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seymy — Your coworker, not your software</title>
-  <meta name="description" content="Seymy is your coworker, not your software. More money for you. More time for your family. Less stress for everyone.">
+  <meta name="description" content="Seymy is your coworker, not your software. More money for you. More time for your family. Less stress for everyone. Miss Seymy Receptionist, Miss Seymy Assistant, Smart Quote, Smart Inbox, Smart Crew.">
   <link rel="stylesheet" href="{% static 'css/seymy.css' %}">
   <style>
     .max-w-7xl { max-width: 80rem; }
@@ -2499,6 +2499,7 @@
         <span class="wordmark">Sey<span class="wordmark__miss">my.</span></span>
       </a>
       <nav class="hidden items-center gap-8 text-sm font-medium text-navy-muted lg:flex" aria-label="Primary">
+        <a href="#features" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">Features</a>
         <a href="#day" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">How it works</a>
         <a href="#founding" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">Founding 50</a>
         <a href="#pricing" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">Pricing</a>
@@ -2634,6 +2635,41 @@
   </div>
 
   <main>
+    {# FEATURES — commercial names (D-1223-PO-NAMING-FEATURES) #}
+    <section id="features" class="scroll-mt-24 border-t border-line bg-white px-5 py-14 sm:px-6 lg:py-20" aria-labelledby="features-heading">
+      <div class="mx-auto max-w-7xl">
+        <h2 id="features-heading" class="sr-only">Seymy features</h2>
+        <ul class="feature-grid">
+          <li class="feature-card">
+            <p class="feature-card__name"><span class="hero-blue">Miss Seymy</span> <span class="hero-rose">Receptionist</span></p>
+            <p class="feature-card__tag">Never miss a customer.</p>
+          </li>
+          <li class="feature-card">
+            <p class="feature-card__name"><span class="hero-blue">Miss Seymy</span> <span class="hero-rose">Assistant</span></p>
+            <p class="feature-card__tag">Never take notes again.</p>
+          </li>
+          <li class="feature-card">
+            <p class="feature-card__name"><span class="hero-blue">Smart</span> <span class="hero-rose">Quote</span></p>
+            <p class="feature-card__tag">Create quotes just by talking.</p>
+          </li>
+          <li class="feature-card">
+            <p class="feature-card__name"><span class="hero-blue">Smart</span> <span class="hero-rose">Inbox</span></p>
+            <p class="feature-card__tag">Reply to emails and texts in seconds.</p>
+          </li>
+          <li class="feature-card">
+            <p class="feature-card__name"><span class="hero-blue">Smart</span> <span class="hero-rose">Crew</span></p>
+            <p class="feature-card__tag">Manage your crew effortlessly.</p>
+          </li>
+          <li class="feature-card">
+            <p class="feature-card__name"><span class="hero-blue">Get</span> <span class="hero-rose">Paid</span></p>
+          </li>
+          <li class="feature-card">
+            <p class="feature-card__name"><span class="hero-blue">No</span> <span class="hero-rose">Homework</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     {# 2 — HOMEWORK #}
     <section id="homework" class="scroll-mt-24 border-t border-line bg-surface px-5 py-16 sm:px-6 lg:py-24" aria-labelledby="homework-heading">
       <div class="mx-auto max-w-7xl">
@@ -3261,7 +3297,7 @@
                 </span>
               </summary>
               <div class="faq-panel">
-                <p><span class="miss-name">Miss Seymy</span> answers your business line, takes the customer’s request and puts it in front of you. She doesn’t book appointments or make commitments for you, and nothing goes out to a customer until you approve it.</p>
+                <p><span class="hero-blue">Miss Seymy</span> <span class="hero-rose">Receptionist</span> answers your business line, takes the customer’s request and puts it in front of you. She doesn’t book appointments or make commitments for you, and nothing goes out to a customer until you approve it.</p>
               </div>
             </details>
 

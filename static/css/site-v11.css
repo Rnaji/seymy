@@ -438,3 +438,9 @@ mark.todo {
 .hero-cta { box-sizing: border-box; }
 #pricing .pricing-card { max-width: 36rem; }
 #pricing .minutes-line { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: var(--color-navy); }
+
+/* Features (naming 2026-12-23): compact cards */
+#features .feature-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin: 0; padding: 0; list-style: none; max-width: 64rem; margin-inline: auto; }
+#features .feature-card { flex: 1 1 14rem; max-width: 15.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--color-seymy-soft); border-radius: var(--radius-card); background: #fff; box-shadow: var(--shadow-card); }
+#features .feature-card__name { margin: 0; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+#features .feature-card__tag { margin: 0.4rem 0 0; font-size: 0.9375rem; font-weight: 500; color: var(--color-navy); }
