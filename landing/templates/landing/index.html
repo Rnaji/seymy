@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seymy — When the job ends, your workday ends</title>
-  <meta name="description" content="Seymy is your coworker, not your software. When the job ends, your workday ends.">
+  <title>Seymy — Your coworker, not your software</title>
+  <meta name="description" content="Seymy is your coworker, not your software. More money for you. More time for your family. Less stress for everyone.">
   <link rel="stylesheet" href="{% static 'css/seymy.css' %}">
   <style>
     .max-w-7xl { max-width: 80rem; }
@@ -429,8 +429,20 @@
       font-size: 0.6875rem;
       font-weight: 800;
       letter-spacing: 0.12em;
-      color: #1d4ed8;
+      color: var(--color-navy);
     }
+    .hero-brand { color: var(--color-seymy); }
+    .hero-brand__my { color: var(--color-miss); }
+    .hero-blue { color: var(--color-seymy); }
+    .hero-rose { color: var(--color-miss); }
+    .hero-promise {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--color-navy);
+    }
+    .hero-promise__line { display: block; }
     .hero-title {
       margin: 0;
       font-size: 2rem;
@@ -441,24 +453,6 @@
     }
     .hero-title-line {
       display: block;
-    }
-    .hero-position {
-      margin: 0;
-      max-width: 28rem;
-      font-size: 1.0625rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--color-navy);
-    }
-    .hero-support {
-      margin: 0.65rem 0 0;
-      max-width: 28rem;
-      font-size: 0.9375rem;
-      line-height: 1.55;
-      color: #24364d;
-    }
-    .hero .hero-support {
-      color: #24364d;
     }
     .hero-cta-block {
       margin-top: 0.85rem;
@@ -487,8 +481,7 @@
       font-weight: 400;
       color: #3d4f64;
     }
-    .hero-copy .hero-position,
-    .hero-copy .hero-support,
+    .hero-copy .hero-promise,
     .hero-copy .hero-cta-block {
       display: none;
     }
@@ -621,8 +614,7 @@
         margin-inline: auto;
         padding: 7.25rem 1.5rem 4.5rem;
       }
-      .hero-copy .hero-position,
-      .hero-copy .hero-support,
+      .hero-copy .hero-promise,
       .hero-copy .hero-cta-block {
         display: block;
       }
@@ -633,14 +625,14 @@
       .hero-copy-inner::before {
         content: none;
       }
-      .hero-position { margin-top: 1.15rem; }
+      .hero-promise { margin-top: 1.5rem; font-size: 1.375rem; }
       .hero-cta-block {
         margin-top: 2rem;
         width: auto;
       }
       .hero-copy-mobile { display: none; }
       .hero-title {
-        font-size: 3.5rem;
+        font-size: 2.85rem;
       }
       .hero-cta {
         width: auto;
@@ -2503,11 +2495,12 @@
   <div class="hero-campaign">
   <header class="site-header">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-6">
-      <a href="{% url 'home' %}" class="logo-mark text-xl font-bold tracking-tight text-navy sm:text-[1.375rem]" aria-label="Seymy home">
+      <a href="{% url 'home' %}" class="logo-mark font-bold tracking-tight text-navy" aria-label="Seymy home">
         <span class="wordmark">Sey<span class="wordmark__miss">my.</span></span>
       </a>
       <nav class="hidden items-center gap-8 text-sm font-medium text-navy-muted lg:flex" aria-label="Primary">
         <a href="#day" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">How it works</a>
+        <a href="#founding" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">Founding 50</a>
         <a href="#pricing" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">Pricing</a>
         <a href="#faq" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">FAQ</a>
       </nav>
@@ -2609,39 +2602,32 @@
 
       <div class="hero-copy">
         <div class="hero-copy-inner">
-          <p class="hero-eyebrow">BUILT FOR CONTRACTORS</p>
+          <p class="hero-eyebrow">BUILT FOR THE TRADES</p>
           <h1 id="hero-heading" class="hero-title">
-            <span class="hero-title-line">When the job ends,</span>
-            <span class="hero-title-line text-seymy">your workday ends.</span>
+            <span class="hero-title-line"><span class="hero-brand">Sey<span class="hero-brand__my">my</span></span> is your coworker,</span>
+            <span class="hero-title-line">not your software.</span>
           </h1>
-          <p class="hero-position">
-            Seymy is your coworker, not your software.
-          </p>
-          <p class="hero-support">
-            Seymy prepares everything around the job.<br>
-            Nothing goes out without your OK.
+          <p class="hero-promise">
+            <span class="hero-promise__line"><span class="hero-blue">More money</span> for <span class="hero-rose">you</span>.</span>
+            <span class="hero-promise__line"><span class="hero-blue">More time</span> for your <span class="hero-rose">family</span>.</span>
+            <span class="hero-promise__line"><span class="hero-blue">Less stress</span> for <span class="hero-rose">everyone</span>.</span>
           </p>
           <div class="hero-cta-block">
-            {% include "landing/partials/download_cta.html" with cta_class="hero-cta" %}
-            <p class="hero-reassure">
-              $99/month or $990/year · Owner included · Extra users billed separately.
-            </p>
+            {% include "landing/partials/download_cta.html" with cta_class="hero-cta" label="Discover your Seymy" %}
+            <p class="hero-reassure">Free to explore. No commitment.</p>
           </div>
         </div>
       </div>
 
       <div class="hero-copy-mobile">
-        <p class="hero-position">
-          Seymy is your coworker, not your software.
-        </p>
-        <p class="hero-support">
-          Seymy prepares everything around the job. Nothing goes out without your OK.
+        <p class="hero-promise">
+          <span class="hero-promise__line"><span class="hero-blue">More money</span> for <span class="hero-rose">you</span>.</span>
+          <span class="hero-promise__line"><span class="hero-blue">More time</span> for your <span class="hero-rose">family</span>.</span>
+          <span class="hero-promise__line"><span class="hero-blue">Less stress</span> for <span class="hero-rose">everyone</span>.</span>
         </p>
         <div class="hero-cta-block">
-          {% include "landing/partials/download_cta.html" with cta_class="hero-cta" %}
-          <p class="hero-reassure">
-            $99/month or $990/year · Owner included · Extra users billed separately.
-          </p>
+          {% include "landing/partials/download_cta.html" with cta_class="hero-cta" label="Discover your Seymy" %}
+          <p class="hero-reassure">Free to explore. No commitment.</p>
         </div>
       </div>
     </section>
@@ -3144,6 +3130,20 @@
       </div>
     </section>
 
+    {# 6 bis — FOUNDING 50 #}
+    <section id="founding" class="border-t border-line bg-white px-5 py-16 sm:px-6 lg:py-24" aria-labelledby="founding-heading">
+      <div class="mx-auto max-w-7xl">
+        <div class="founding-card">
+          <h2 id="founding-heading" class="founding-title"><span class="hero-blue">FOUNDING</span> <span class="hero-rose">50</span></h2>
+          <p class="founding-price"><span class="hero-rose">{{ founding_price }}</span><span class="founding-price__unit">/month</span></p>
+          <p class="founding-lock"><span class="hero-blue">Your price.</span> <span class="hero-rose">Locked in for life.</span></p>
+          <p class="founding-copy">Exclusively for <span class="hero-rose">50 businesses</span> handpicked by <span class="hero-brand">Sey<span class="hero-brand__my">my</span></span>.</p>
+          <p class="founding-copy founding-copy--muted">No annual commitment. All features included.</p>
+          <a class="founding-cta" href="mailto:rachid@seymy.com" data-founding-cta>Apply to join the Founding 50.</a>
+        </div>
+      </div>
+    </section>
+
     {# 7 — PRICING #}
     <section id="pricing" class="border-t border-line bg-surface px-5 py-16 sm:px-6 lg:py-24" aria-labelledby="pricing-heading">
       <div class="mx-auto max-w-7xl">
@@ -3156,38 +3156,42 @@
             Simple, transparent pricing.
           </h2>
           <p class="pricing-subhead">
-            No tiers. No setup fee. No activation fee.
+            No feature tiers. No setup fee. No activation fee.
           </p>
         </header>
 
         <article class="pricing-card">
           <p class="pricing-card__brand">SEYMY</p>
 
-          <div class="pricing-card__hero">
-            <p class="pricing-card__rate" aria-label="99 dollars per month">$99</p>
-            <p class="pricing-card__rate-label">per month, or $990 per year.</p>
-            <p class="pricing-card__rate-note">Your full Seymy Workspace and <span class="miss-name">Miss Seymy</span>.</p>
-          </div>
-
-          <div class="pricing-card__block pricing-card__users">
-            <div class="pricing-card__users-col">
-              <p class="pricing-card__users-label">1 user</p>
-              <p class="pricing-card__users-value pricing-card__users-value--included">Included: you, the owner</p>
-            </div>
-            <div class="pricing-card__users-col">
-              <p class="pricing-card__users-label">Each additional user</p>
-              <p class="pricing-card__users-value pricing-card__users-value--price">$25/month or $250/year</p>
-            </div>
-          </div>
-
-          <div class="pricing-card__block">
-            <p class="pricing-card__kicker">500 <span class="miss-name">Miss Seymy</span> call minutes each month</p>
-            <p class="pricing-card__copy">On monthly and annual plans. A dedicated Seymy business number and a managed business email are included.</p>
-          </div>
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th scope="col">Plan</th>
+                <th scope="col">Monthly equivalent</th>
+                <th scope="col">You pay</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for plan in plans %}
+              <tr class="plan-table__row plan-table__row--{{ plan.key }}">
+                <th scope="row">{{ plan.name }}{% if plan.note %}<span class="plan-table__note">{{ plan.note }}</span>{% endif %}</th>
+                <td data-label="Monthly equivalent"><span class="plan-table__eq">{{ plan.monthly_eq }}</span><span class="plan-table__per">/month</span></td>
+                <td data-label="You pay"><span class="plan-table__billed">{{ plan.billed }}</span>{% if plan.save %}<span class="plan-table__save">{{ plan.save }}</span>{% endif %}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
 
           <div class="pricing-card__block">
-            <p class="pricing-card__kicker">1% only on payments collected through Seymy</p>
-            <p class="pricing-card__copy">Payments your customers make through Seymy (Stripe). Cash, check or bank transfers paid to you directly carry no Seymy fee. Creating or sending an estimate is never charged.</p>
+            <p class="minutes-line">Owner included — {{ owner_minutes }} minutes every month.</p>
+            <p class="minutes-line">Each additional user — {{ extra_user }} — +{{ extra_user_minutes }} minutes every month.</p>
+            <p class="pricing-card__copy">Additional users are billed {{ extra_user_periods }}, on every plan.</p>
+            <p class="pricing-card__copy">All minutes are shared across your team.</p>
+            <ul class="minutes-examples" aria-label="Minutes per month by team size">
+              {% for ex in minutes_examples %}
+              <li><span class="minutes-examples__team">{% if ex.users == 0 %}Owner only{% else %}Owner + {{ ex.users }} user{{ ex.users|pluralize }}{% endif %}</span> <span class="minutes-examples__value">{{ ex.minutes }} min</span></li>
+              {% endfor %}
+            </ul>
           </div>
 
           <div class="pricing-card__block">
@@ -3294,21 +3298,23 @@
                 </span>
               </summary>
               <div class="faq-panel">
-                <p>Seymy is $99/month or $990/year. You, the owner, are included, with 500 Miss Seymy call minutes each month.</p>
-                <p>Each additional user is $25/month or $250/year.</p>
-                <p>Seymy adds a 1% fee only on payments your customers make through Seymy. No feature tiers.</p>
+                <p>One plan, every feature included: Founding 50 {{ plans.0.billed }} (by selection), Monthly {{ plans.1.billed }}, Quarterly {{ plans.2.billed }} or Annual {{ plans.3.billed }}.</p>
+                <p>You, the owner, are included, with {{ owner_minutes }} minutes every month. Each additional user is {{ extra_user }} and adds {{ extra_user_minutes }} minutes every month. All minutes are shared across your team.</p>
+                <p>No feature tiers. No setup fee. No activation fee.</p>
               </div>
             </details>
 
             <details class="faq-item group">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left transition-all hover:text-seymy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">
-                <span class="text-[0.9375rem] font-semibold leading-snug text-navy sm:text-base">What if my customer pays by cash, check, or bank transfer?</span>
+                <span class="text-[0.9375rem] font-semibold leading-snug text-navy sm:text-base">What does Seymy charge on customer payments?</span>
                 <span class="faq-chevron flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface text-navy-muted" aria-hidden="true">
                   <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
               </summary>
               <div class="faq-panel">
-                <p>No Seymy fee. Just tell Seymy the payment was received and it keeps the job up to date. The 1% applies only to payments collected through Seymy.</p>
+                <p>Card payments: Seymy takes no commission. Stripe’s processing fees apply separately.</p>
+                <p>Bank (ACH) payments collected through Seymy: 1% in total, Stripe fees included.</p>
+                <p>Cash, check, Zelle, a card terminal or any other payment made outside Seymy: no Seymy commission. Just tell Seymy the payment was received and it keeps the job up to date.</p>
               </div>
             </details>
           </div>
@@ -3331,7 +3337,7 @@
         </p>
         {% include "landing/partials/download_cta.html" with cta_class="final-cta-button" %}
         <p class="final-cta-micro">
-          $99/month or $990/year · Owner included · Extra users billed separately.
+          Free to explore. No commitment.
         </p>
         {% if download %}
         <div class="download-qr" aria-label="Download Seymy on your phone">

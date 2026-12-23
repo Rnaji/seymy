@@ -11,6 +11,7 @@ from django.template.loader import render_to_string
 
 from .demo_estimate import TALK_ESTIMATE_CONTEXT
 from .download import PILOT_NOTE, download_cta
+from .pricing import pricing_context
 
 
 def home(request):
@@ -21,6 +22,7 @@ def home(request):
         {
             'download': download_cta(),
             'pilot_note': PILOT_NOTE,
+            **pricing_context(),
             'talk_estimate_document_html': render_to_string(
                 'landing/partials/estimate_document.html',
                 TALK_ESTIMATE_CONTEXT,

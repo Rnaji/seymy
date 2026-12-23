@@ -347,3 +347,94 @@ mark.todo {
 }
 .legal-form-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1rem !important; }
 .legal-form-links a { font-weight: 600; }
+
+/* ── Positioning and pricing of 2026-12-23 ─────────────────────────────── */
+
+/* FOUNDING 50 */
+#founding .founding-card {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 2.5rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--color-seymy-soft);
+  border-radius: var(--radius-hero);
+  box-shadow: var(--shadow-raised);
+}
+#founding .founding-title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+#founding .founding-price {
+  margin: 0.75rem 0 0;
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+#founding .founding-price__unit {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-navy-muted);
+}
+#founding .founding-lock { margin: 1rem 0 0; font-size: 1.375rem; font-weight: 800; line-height: 1.25; }
+#founding .founding-copy { margin: 1.1rem 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--color-navy); }
+#founding .founding-copy--muted { margin-top: 0.4rem; font-weight: 500; color: var(--color-navy-muted); }
+#founding .founding-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.75rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-control);
+  background: var(--color-seymy);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(11, 27, 51, 0.05), 0 8px 20px rgba(37, 99, 235, 0.26);
+}
+#founding .founding-cta:hover { background: var(--color-seymy-dark); }
+
+/* PRICING table */
+#pricing .plan-table { width: 100%; margin-top: 1.25rem; border-collapse: collapse; text-align: left; }
+#pricing .plan-table thead th {
+  padding: 0 0.5rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-navy-muted);
+}
+#pricing .plan-table tbody th,
+#pricing .plan-table tbody td { padding: 0.9rem 0.5rem; border-top: 1px solid var(--color-seymy-soft); vertical-align: top; }
+#pricing .plan-table tbody th { font-size: 1.0625rem; font-weight: 700; color: var(--color-navy); }
+#pricing .plan-table__note { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--color-miss-text); }
+#pricing .plan-table__eq,
+#pricing .plan-table__billed { font-size: 1.125rem; font-weight: 800; color: var(--color-seymy); }
+#pricing .plan-table__per { font-size: 0.875rem; font-weight: 500; color: var(--color-navy-muted); }
+#pricing .plan-table__save { display: block; font-size: 0.875rem; font-weight: 700; color: var(--color-miss-text); }
+#pricing .plan-table__row--founding th { color: var(--color-seymy); }
+@media (max-width: 560px) {
+  #pricing .plan-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #pricing .plan-table, #pricing .plan-table tbody, #pricing .plan-table tr { display: block; }
+  #pricing .plan-table tr { padding: 0.75rem 0; border-top: 1px solid var(--color-seymy-soft); }
+  #pricing .plan-table tbody th, #pricing .plan-table tbody td { display: block; border: 0; padding: 0.15rem 0; }
+  #pricing .plan-table tbody td::before { content: attr(data-label) ": "; font-size: 0.8125rem; color: var(--color-navy-muted); }
+}
+#pricing .minutes-examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
+#pricing .minutes-examples li { padding: 0.4rem 0.7rem; border-radius: 999px; background: var(--color-seymy-soft); font-size: 0.8125rem; color: var(--color-navy); }
+#pricing .minutes-examples__value { font-weight: 800; color: var(--color-seymy-dark); }
+
+/* Header logo, slightly larger (2026-12-23) */
+.site-header .logo-mark { font-size: 1.75rem; line-height: 1; }
+@media (min-width: 640px) { .site-header .logo-mark { font-size: 2.125rem; } }
+
+.hero-cta { box-sizing: border-box; }
+#pricing .pricing-card { max-width: 36rem; }
+#pricing .minutes-line { margin: 0 0 0.4rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: var(--color-navy); }

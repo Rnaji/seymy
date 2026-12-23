@@ -69,7 +69,8 @@ class HomeTests(SimpleTestCase):
     def test_home_renders_the_landing_without_database(self):
         self.assertEqual(self.response.status_code, 200)
         self.assertTemplateUsed(self.response, 'landing/index.html')
-        self.assertIn('When the job ends,', self.html)
+        self.assertIn('is your coworker,', self.html)
+        self.assertIn('BUILT FOR THE TRADES', self.html)
 
     def test_home_never_links_to_the_retired_funnel(self):
         self.assertNotIn('Start with Seymy', self.html)
@@ -89,25 +90,48 @@ class V11ContentTests(SimpleTestCase):
         self.lower = self.html.lower()
 
     def test_v11_prices_are_shown(self):
-        for text in ['$99', '$990', '$25/month or $250/year', 'call minutes each month']:
+        for text in ['$99/month', '$179/month', '$477/quarter', '$1,668/year', '$159', '$139',
+                     'Save $240/year', 'Save $480/year', '$49/month',
+                     'Owner included — 300 minutes every month.',
+                     'Each additional user — $49/month — +100 minutes every month.',
+                     'All minutes are shared across your team.',
+                     'No feature tiers. No setup fee. No activation fee.']:
             with self.subTest(text=text):
                 self.assertIn(text, self.html)
 
-    def test_platform_fee_is_limited_to_payments_collected_through_seymy(self):
-        self.assertIn('1% only on payments collected through Seymy', self.html)
-        self.assertIn('carry no Seymy fee', self.html)
-        self.assertNotIn('Card, cash, check, or bank transfer', self.html)
+    def test_amounts_come_from_the_single_constants_module(self):
+        from . import pricing
+        ctx = pricing.pricing_context()
+        self.assertEqual([p['billed'] for p in ctx['plans']],
+                         ['$99/month', '$179/month', '$477/quarter', '$1,668/year'])
+        self.assertEqual([e['minutes'] for e in ctx['minutes_examples']], [300, 400, 500, 700])
 
-    def test_price_microcopy_says_only_the_owner_is_included(self):
-        self.assertEqual(self.html.count('Owner included · Extra users billed separately.'), 3)
-        self.assertNotIn('Everything included', self.html)
-        self.assertIn('Simple, transparent pricing.', self.html)
+    def test_hero_and_founding_texts(self):
+        for text in [
+                'Free to explore. No commitment.', 'Locked in for life.',
+                'Exclusively for', 'No annual commitment. All features included.',
+                'Apply to join the Founding 50.', 'FOUNDING']:
+            with self.subTest(text=text):
+                self.assertIn(text, self.html)
+        self.assertNotIn('/month or', self.html)
+
+    def test_payment_fees_are_in_the_faq_not_in_pricing(self):
+        pricing = self.html.split('id="pricing"')[1].split('id="faq"')[0]
+        self.assertNotIn('Stripe', pricing)
+        self.assertNotIn('1%', pricing)
+        self.assertIn('Card payments: Seymy takes no commission.', self.html)
+        self.assertIn('1% in total, Stripe fees included', self.html)
+        self.assertNotIn('1% only on payments', self.html)
+
+    def test_retired_commercial_terms_are_gone(self):
+        for text in ['Founding 100', '$990', '$25/', '500 minutes', '500 Miss', '12 months', '12-month',
+                     'Extra users billed separately', 'carry no Seymy fee']:
+            with self.subTest(text=text):
+                self.assertNotIn(text, self.html)
 
     def test_retired_offers_and_promises_are_gone(self):
         for text in [
-            'trial',
-            'free',
-            '$49',
+            'free trial',
             '499',
             'no subscription',
             'by text',
@@ -162,7 +186,8 @@ class DownloadCtaTests(SimpleTestCase):
         url = 'https://downloads.example.com/seymy'
         html = self._home(SITE_DOWNLOAD_URL=url, SITE_DOWNLOAD_LABEL='Get Seymy')
         self.assertEqual(html.count(f'href="{url}"'), 4)
-        self.assertEqual(html.count('>Get Seymy</a>'), 4)
+        self.assertEqual(html.count('>Get Seymy</a>'), 2)
+        self.assertEqual(html.count('>Discover your Seymy</a>'), 2)  # hero, desktop + mobile
         self.assertNotIn('private pilot', html)
         self.assertIn('class="download-qr"', html)
         self.assertIn('aria-label="QR code to download Seymy"', html)
@@ -179,7 +204,8 @@ class DownloadCtaTests(SimpleTestCase):
 
     def test_blank_label_falls_back_to_a_neutral_label(self):
         html = self._home(SITE_DOWNLOAD_URL='https://downloads.example.com/x', SITE_DOWNLOAD_LABEL='')
-        self.assertEqual(html.count('>Get the Seymy app</a>'), 4)
+        self.assertEqual(html.count('>Get the Seymy app</a>'), 2)
+        self.assertEqual(html.count('>Discover your Seymy</a>'), 2)
 
 
 class LegalPagesTests(SimpleTestCase):
