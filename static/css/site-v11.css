@@ -444,3 +444,5 @@ mark.todo {
 #features .feature-card { flex: 1 1 14rem; max-width: 15.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--color-seymy-soft); border-radius: var(--radius-card); background: #fff; box-shadow: var(--shadow-card); }
 #features .feature-card__name { margin: 0; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
 #features .feature-card__tag { margin: 0.4rem 0 0; font-size: 0.9375rem; font-weight: 500; color: var(--color-navy); }
+
+#pricing .pilot-contact { margin: 1.5rem 0 0; text-align: center; }

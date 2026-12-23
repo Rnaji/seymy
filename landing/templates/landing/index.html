@@ -3171,10 +3171,14 @@
       <div class="mx-auto max-w-7xl">
         <div class="founding-card">
           <h2 id="founding-heading" class="founding-title"><span class="hero-blue">FOUNDING</span> <span class="hero-rose">50</span></h2>
+          {% if pricing_published %}
           <p class="founding-price"><span class="hero-rose">{{ founding_price }}</span><span class="founding-price__unit">/month — No annual commitment.</span></p>
           <p class="founding-price founding-price--annual"><span class="hero-rose">{{ founding_annual }}</span><span class="founding-price__unit">/year — 2 months free.</span></p>
           <p class="founding-lock"><span class="hero-blue">Your price.</span> <span class="hero-rose">Locked in for life.</span></p>
           <p class="founding-copy">Exclusively for <span class="hero-rose">50 businesses</span> handpicked by <span class="hero-brand">Sey<span class="hero-brand__my">my</span></span>.</p>
+          {% else %}
+          <p class="founding-copy">A limited number of businesses selected by <span class="hero-brand">Sey<span class="hero-brand__my">my</span></span>.</p>
+          {% endif %}
           <a class="founding-cta" href="mailto:rachid@seymy.com" data-founding-cta>Apply to join the Founding 50.</a>
         </div>
       </div>
@@ -3183,6 +3187,7 @@
     {# 7 — PRICING #}
     <section id="pricing" class="border-t border-line bg-surface px-5 py-16 sm:px-6 lg:py-24" aria-labelledby="pricing-heading">
       <div class="mx-auto max-w-7xl">
+        {% if pricing_published %}
         <header class="pricing-header">
           <p class="pricing-eyebrow">
             SIMPLE PRICING
@@ -3237,6 +3242,14 @@
 
           {% include "landing/partials/download_cta.html" with cta_class="pricing-card__cta" %}
         </article>
+        {% else %}
+        <header class="pricing-header">
+          <p class="pricing-eyebrow">PRIVATE PILOT</p>
+          <h2 id="pricing-heading" class="pricing-headline"><span class="hero-blue">Private</span> <span class="hero-rose">pilot</span></h2>
+          <p class="pricing-subhead">Seymy is currently available to selected businesses. Pricing is shared with each pilot business.</p>
+        </header>
+        <p class="pilot-contact"><a class="founding-cta" href="mailto:rachid@seymy.com" data-pilot-contact>Talk to Seymy</a></p>
+        {% endif %}
       </div>
     </section>
 
@@ -3326,6 +3339,7 @@
               </div>
             </details>
 
+            {% if pricing_published %}
             <details class="faq-item group border-b border-line">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left transition-all hover:text-seymy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">
                 <span class="text-[0.9375rem] font-semibold leading-snug text-navy sm:text-base">How does pricing work?</span>
@@ -3366,6 +3380,7 @@
                 <p>Cash, check, Zelle, a card terminal or any other payment made outside Seymy: no Seymy commission. Just tell Seymy the payment was received and it keeps the job up to date.</p>
               </div>
             </details>
+            {% endif %}
           </div>
         </div>
       </div>

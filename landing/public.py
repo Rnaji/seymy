@@ -22,7 +22,9 @@ def home(request):
         {
             'download': download_cta(),
             'pilot_note': PILOT_NOTE,
-            **pricing_context(),
+            'pricing_published': bool(getattr(settings, 'SITE_PRICING_PUBLISHED', False)),
+            # No amount reaches the template unless pricing is published.
+            **(pricing_context() if getattr(settings, 'SITE_PRICING_PUBLISHED', False) else {}),
             'talk_estimate_document_html': render_to_string(
                 'landing/partials/estimate_document.html',
                 TALK_ESTIMATE_CONTEXT,

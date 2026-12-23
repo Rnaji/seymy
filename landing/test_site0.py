@@ -4,7 +4,7 @@ SITE-0 containment tests.
 SimpleTestCase forbids every database query, so each test also proves the
 public surface works without the (dead) Render Postgres.
 """
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 from django.urls import NoReverseMatch, URLPattern, URLResolver, get_resolver, reverse
 
 TOKEN = 'abcDEF123_-xyz'
@@ -82,6 +82,43 @@ class HomeTests(SimpleTestCase):
         self.assertIn('Miller Plumbing', self.html)
 
 
+class PricingHiddenTests(SimpleTestCase):
+    """Default state (SITE_PRICING_PUBLISHED false): nothing that could contradict /terms."""
+
+    def setUp(self):
+        self.html = self.client.get('/', secure=True).content.decode()
+
+    def test_default_setting_is_false(self):
+        from django.conf import settings
+        self.assertFalse(settings.SITE_PRICING_PUBLISHED)
+
+    def test_no_amount_or_pricing_rule_on_the_home_page(self):
+        for text in ['179', '159', '139', '477', '1,668', '$49', '$147', '$588', '300 minutes',
+                     '+100', '$99', '$990', '1%', 'commission', 'Stripe', 'Save $', 'Locked in for life',
+                     'quarter', 'Quarterly', 'Annual', 'Monthly', 'per month', '/month', '/year',
+                     'No annual commitment', '2 months free', 'No feature tiers']:
+            with self.subTest(text=text):
+                self.assertNotIn(text, self.html)
+
+    def test_private_pilot_block_and_founding_without_amount(self):
+        self.assertIn('Seymy is currently available to selected businesses. '
+                      'Pricing is shared with each pilot business.', self.html)
+        self.assertIn('A limited number of businesses selected by', self.html)
+        self.assertIn('Apply to join the Founding 50.', self.html)
+        self.assertNotIn('How does pricing work?', self.html)
+
+    def test_rest_of_the_page_is_published(self):
+        for text in ['is your coworker,', 'More money', 'Smart', 'Receptionist', 'Never miss a customer.']:
+            with self.subTest(text=text):
+                self.assertIn(text, self.html)
+
+    def test_download_cta_count_without_pricing_card(self):
+        with self.settings(SITE_DOWNLOAD_URL='https://downloads.example.com/x'):
+            html = self.client.get('/', secure=True).content.decode()
+        self.assertEqual(html.count('data-download-cta'), 3)  # hero x2 + final
+
+
+@override_settings(SITE_PRICING_PUBLISHED=True)
 class V11ContentTests(SimpleTestCase):
     """The landing states V1.1 pricing and makes no retired promise."""
 
@@ -190,6 +227,7 @@ class DownloadCtaTests(SimpleTestCase):
     """One configurable download channel; no URL means no link at all."""
 
     def _home(self, **overrides):
+        overrides.setdefault('SITE_PRICING_PUBLISHED', True)
         with self.settings(**overrides):
             return self.client.get('/', secure=True).content.decode()
 
