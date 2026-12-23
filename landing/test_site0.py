@@ -112,6 +112,23 @@ class PricingHiddenTests(SimpleTestCase):
             with self.subTest(text=text):
                 self.assertIn(text, self.html)
 
+    def test_pricing_menu_entry_hidden_until_published(self):
+        nav = self.html.split('aria-label="Primary"')[1].split('</nav>')[0]
+        self.assertNotIn('#pricing', nav)
+        with self.settings(SITE_PRICING_PUBLISHED=True):
+            html = self.client.get('/', secure=True).content.decode()
+        self.assertIn('#pricing', html.split('aria-label="Primary"')[1].split('</nav>')[0])
+
+    def test_free_to_explore_hidden_without_public_access(self):
+        self.assertNotIn('Free to explore', self.html)
+        with self.settings(SITE_DOWNLOAD_URL='https://downloads.example.com/x'):
+            html = self.client.get('/', secure=True).content.decode()
+        self.assertIn('Free to explore. No commitment.', html)
+
+    def test_get_paid_and_no_homework_taglines(self):
+        self.assertIn('Get paid faster.', self.html)
+        self.assertIn('When the job ends, your workday ends.', self.html)
+
     def test_download_cta_count_without_pricing_card(self):
         with self.settings(SITE_DOWNLOAD_URL='https://downloads.example.com/x'):
             html = self.client.get('/', secure=True).content.decode()
@@ -168,7 +185,7 @@ class V11ContentTests(SimpleTestCase):
 
     def test_hero_and_founding_texts(self):
         for text in [
-                'Free to explore. No commitment.', 'Locked in for life.',
+                'Locked in for life.',
                 'Exclusively for', '— No annual commitment.', '— 2 months free.',
                 'as long as your subscription stays active', 'lose the Founding price for good',
                 'Apply to join the Founding 50.', 'FOUNDING']:

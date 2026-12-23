@@ -569,7 +569,7 @@
         background-image:
           /* Primary curved white field — ~0–28% solid, fade done by ~40% */
           radial-gradient(
-            ellipse 40% 90% at 0% 38%,
+            ellipse 46% 90% at 0% 30%,
             #fff 0%,
             #fff 55%,
             rgba(255, 255, 255, 0.55) 72%,
@@ -578,10 +578,10 @@
           ),
           /* Headline soft bulge — mid-upper, stays left */
           radial-gradient(
-            ellipse 30% 32% at 2% 14%,
-            rgba(255, 255, 255, 0.5) 0%,
-            rgba(255, 255, 255, 0.12) 55%,
-            transparent 80%
+            ellipse 50% 42% at 6% 16%,
+            rgba(255, 255, 255, 0.92) 0%,
+            rgba(255, 255, 255, 0.6) 55%,
+            transparent 88%
           ),
           /* CTA / pricing — bottom-left only */
           radial-gradient(
@@ -2502,7 +2502,9 @@
         <a href="#features" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">Features</a>
         <a href="#day" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">How it works</a>
         <a href="#founding" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">Founding 50</a>
+        {% if pricing_published %}
         <a href="#pricing" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">Pricing</a>
+        {% endif %}
         <a href="#faq" class="transition-colors hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">FAQ</a>
       </nav>
     </div>
@@ -2615,7 +2617,7 @@
           </p>
           <div class="hero-cta-block">
             {% include "landing/partials/download_cta.html" with cta_class="hero-cta" label="Discover your Seymy" %}
-            <p class="hero-reassure">Free to explore. No commitment.</p>
+            {% if download %}<p class="hero-reassure">Free to explore. No commitment.</p>{% endif %}
           </div>
         </div>
       </div>
@@ -2628,7 +2630,7 @@
         </p>
         <div class="hero-cta-block">
           {% include "landing/partials/download_cta.html" with cta_class="hero-cta" label="Discover your Seymy" %}
-          <p class="hero-reassure">Free to explore. No commitment.</p>
+          {% if download %}<p class="hero-reassure">Free to explore. No commitment.</p>{% endif %}
         </div>
       </div>
     </section>
@@ -2662,9 +2664,11 @@
           </li>
           <li class="feature-card">
             <p class="feature-card__name"><span class="hero-blue">Get</span> <span class="hero-rose">Paid</span></p>
+            <p class="feature-card__tag">Get paid faster.</p>
           </li>
           <li class="feature-card">
             <p class="feature-card__name"><span class="hero-blue">No</span> <span class="hero-rose">Homework</span></p>
+            <p class="feature-card__tag">When the job ends, your workday ends.</p>
           </li>
         </ul>
       </div>
@@ -3400,9 +3404,9 @@
           Seymy has the rest.
         </p>
         {% include "landing/partials/download_cta.html" with cta_class="final-cta-button" %}
-        <p class="final-cta-micro">
+        {% if download %}<p class="final-cta-micro">
           Free to explore. No commitment.
-        </p>
+        </p>{% endif %}
         {% if download %}
         <div class="download-qr" aria-label="Download Seymy on your phone">
           {{ download.qr_svg }}
