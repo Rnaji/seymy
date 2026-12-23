@@ -106,6 +106,20 @@ class V11ContentTests(SimpleTestCase):
                          ['$99/month', '$990/year', '$179/month', '$477/quarter', '$1,668/year'])
         self.assertEqual([e['minutes'] for e in ctx['minutes_examples']], [300, 400, 500, 700])
 
+    def test_grid_is_frozen_on_the_2026_12_23_values(self):
+        from . import pricing
+        self.assertEqual(
+            (pricing.FOUNDING_MONTHLY, pricing.FOUNDING_ANNUAL, pricing.MONTHLY,
+             pricing.QUARTERLY, pricing.ANNUAL, pricing.EXTRA_USER_MONTHLY,
+             pricing.OWNER_MINUTES, pricing.EXTRA_USER_MINUTES),
+            (99, 990, 179, 477, 1668, 49, 300, 100))
+        ctx = pricing.pricing_context()
+        self.assertEqual([p['save'] for p in ctx['plans'] if p['save']],
+                         ['Save $240/year', 'Save $480/year'])
+        self.assertEqual([p['monthly_eq'] for p in ctx['plans']],
+                         ['$99', '$82.50', '$179', '$159', '$139'])
+        self.assertEqual(ctx['extra_user_periods'], '$49/month, $147/quarter or $588/year')
+
     def test_hero_and_founding_texts(self):
         for text in [
                 'Free to explore. No commitment.', 'Locked in for life.',
