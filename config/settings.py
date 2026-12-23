@@ -212,6 +212,11 @@ STRIPE_CURRENCY = _env('STRIPE_CURRENCY', 'usd')
 SITE_DOWNLOAD_URL = _env('SITE_DOWNLOAD_URL', '')
 SITE_DOWNLOAD_LABEL = _env('SITE_DOWNLOAD_LABEL', 'Get the Seymy app')
 
+# Public pricing (amounts, Founding terms, payment fees). False by default: the
+# landing shows a "private pilot" block instead, until the Terms are legally
+# validated and consistent with the prices (PO decision 2026-12-23).
+SITE_PRICING_PUBLISHED = _env('SITE_PRICING_PUBLISHED', 'false').strip().lower() in ('1', 'true', 'yes', 'on')
+
 # Effective date shown on /privacy and /terms (e.g. "November 10, 2026").
 # Empty = a visible placeholder, which blocks publication (readiness test).
 SITE_LEGAL_EFFECTIVE_DATE = _env('SITE_LEGAL_EFFECTIVE_DATE', '')

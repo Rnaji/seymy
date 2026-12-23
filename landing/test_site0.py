@@ -4,7 +4,7 @@ SITE-0 containment tests.
 SimpleTestCase forbids every database query, so each test also proves the
 public surface works without the (dead) Render Postgres.
 """
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 from django.urls import NoReverseMatch, URLPattern, URLResolver, get_resolver, reverse
 
 TOKEN = 'abcDEF123_-xyz'
@@ -69,7 +69,8 @@ class HomeTests(SimpleTestCase):
     def test_home_renders_the_landing_without_database(self):
         self.assertEqual(self.response.status_code, 200)
         self.assertTemplateUsed(self.response, 'landing/index.html')
-        self.assertIn('When the job ends,', self.html)
+        self.assertIn('is your coworker,', self.html)
+        self.assertIn('BUILT FOR THE TRADES', self.html)
 
     def test_home_never_links_to_the_retired_funnel(self):
         self.assertNotIn('Start with Seymy', self.html)
@@ -81,6 +82,43 @@ class HomeTests(SimpleTestCase):
         self.assertIn('Miller Plumbing', self.html)
 
 
+class PricingHiddenTests(SimpleTestCase):
+    """Default state (SITE_PRICING_PUBLISHED false): nothing that could contradict /terms."""
+
+    def setUp(self):
+        self.html = self.client.get('/', secure=True).content.decode()
+
+    def test_default_setting_is_false(self):
+        from django.conf import settings
+        self.assertFalse(settings.SITE_PRICING_PUBLISHED)
+
+    def test_no_amount_or_pricing_rule_on_the_home_page(self):
+        for text in ['179', '159', '139', '477', '1,668', '$49', '$147', '$588', '300 minutes',
+                     '+100', '$99', '$990', '1%', 'commission', 'Stripe', 'Save $', 'Locked in for life',
+                     'quarter', 'Quarterly', 'Annual', 'Monthly', 'per month', '/month', '/year',
+                     'No annual commitment', '2 months free', 'No feature tiers']:
+            with self.subTest(text=text):
+                self.assertNotIn(text, self.html)
+
+    def test_private_pilot_block_and_founding_without_amount(self):
+        self.assertIn('Seymy is currently available to selected businesses. '
+                      'Pricing is shared with each pilot business.', self.html)
+        self.assertIn('A limited number of businesses selected by', self.html)
+        self.assertIn('Apply to join the Founding 50.', self.html)
+        self.assertNotIn('How does pricing work?', self.html)
+
+    def test_rest_of_the_page_is_published(self):
+        for text in ['is your coworker,', 'More money', 'Smart', 'Receptionist', 'Never miss a customer.']:
+            with self.subTest(text=text):
+                self.assertIn(text, self.html)
+
+    def test_download_cta_count_without_pricing_card(self):
+        with self.settings(SITE_DOWNLOAD_URL='https://downloads.example.com/x'):
+            html = self.client.get('/', secure=True).content.decode()
+        self.assertEqual(html.count('data-download-cta'), 3)  # hero x2 + final
+
+
+@override_settings(SITE_PRICING_PUBLISHED=True)
 class V11ContentTests(SimpleTestCase):
     """The landing states V1.1 pricing and makes no retired promise."""
 
@@ -89,25 +127,73 @@ class V11ContentTests(SimpleTestCase):
         self.lower = self.html.lower()
 
     def test_v11_prices_are_shown(self):
-        for text in ['$99', '$990', '$25/month or $250/year', 'call minutes each month']:
+        for text in ['$99/month', '$990/year', '$82.50', '$179/month', '$477/quarter', '$1,668/year', '$159', '$139',
+                     'Save $240/year', 'Save $480/year', '$49/month',
+                     'Owner included — 300 minutes every month.',
+                     'Each additional user — $49/month — +100 minutes every month.',
+                     'All minutes are shared across your team.',
+                     'No feature tiers. No setup fee. No activation fee.']:
             with self.subTest(text=text):
                 self.assertIn(text, self.html)
 
-    def test_platform_fee_is_limited_to_payments_collected_through_seymy(self):
-        self.assertIn('1% only on payments collected through Seymy', self.html)
-        self.assertIn('carry no Seymy fee', self.html)
-        self.assertNotIn('Card, cash, check, or bank transfer', self.html)
+    def test_amounts_come_from_the_single_constants_module(self):
+        from . import pricing
+        ctx = pricing.pricing_context()
+        self.assertEqual([p['billed'] for p in ctx['plans']],
+                         ['$99/month', '$990/year', '$179/month', '$477/quarter', '$1,668/year'])
+        self.assertEqual([e['minutes'] for e in ctx['minutes_examples']], [300, 400, 500, 700])
 
-    def test_price_microcopy_says_only_the_owner_is_included(self):
-        self.assertEqual(self.html.count('Owner included · Extra users billed separately.'), 3)
-        self.assertNotIn('Everything included', self.html)
-        self.assertIn('Simple, transparent pricing.', self.html)
+    def test_feature_names_and_taglines(self):
+        for text in ['Receptionist', 'Assistant', 'Never miss a customer.', 'Never take notes again.',
+                     'Create quotes just by talking.', 'Reply to emails and texts in seconds.',
+                     'Manage your crew effortlessly.', 'Homework']:
+            with self.subTest(text=text):
+                self.assertIn(text, self.html)
+        self.assertIn('<span class="hero-blue">Smart</span> <span class="hero-rose">Quote</span>', self.html)
+        self.assertIn('<span class="hero-blue">Get</span> <span class="hero-rose">Paid</span>', self.html)
+
+    def test_grid_is_frozen_on_the_2026_12_23_values(self):
+        from . import pricing
+        self.assertEqual(
+            (pricing.FOUNDING_MONTHLY, pricing.FOUNDING_ANNUAL, pricing.MONTHLY,
+             pricing.QUARTERLY, pricing.ANNUAL, pricing.EXTRA_USER_MONTHLY,
+             pricing.OWNER_MINUTES, pricing.EXTRA_USER_MINUTES),
+            (99, 990, 179, 477, 1668, 49, 300, 100))
+        ctx = pricing.pricing_context()
+        self.assertEqual([p['save'] for p in ctx['plans'] if p['save']],
+                         ['Save $240/year', 'Save $480/year'])
+        self.assertEqual([p['monthly_eq'] for p in ctx['plans']],
+                         ['$99', '$82.50', '$179', '$159', '$139'])
+        self.assertEqual(ctx['extra_user_periods'], '$49/month, $147/quarter or $588/year')
+
+    def test_hero_and_founding_texts(self):
+        for text in [
+                'Free to explore. No commitment.', 'Locked in for life.',
+                'Exclusively for', '— No annual commitment.', '— 2 months free.',
+                'as long as your subscription stays active', 'lose the Founding price for good',
+                'Apply to join the Founding 50.', 'FOUNDING']:
+            with self.subTest(text=text):
+                self.assertIn(text, self.html)
+        hero = self.html.split('id="hero-heading"')[1].split('</section>')[0]
+        self.assertNotIn('$', hero)
+
+    def test_payment_fees_are_in_the_faq_not_in_pricing(self):
+        pricing = self.html.split('id="pricing"')[1].split('id="faq"')[0]
+        self.assertNotIn('Stripe', pricing)
+        self.assertNotIn('1%', pricing)
+        self.assertIn('Card payments: Seymy takes no commission.', self.html)
+        self.assertIn('1% in total, Stripe fees included', self.html)
+        self.assertNotIn('1% only on payments', self.html)
+
+    def test_retired_commercial_terms_are_gone(self):
+        for text in ['Founding 100', '$990/year or', '$25/', '500 minutes', '500 Miss', '12 months', '12-month',
+                     'Extra users billed separately', 'carry no Seymy fee']:
+            with self.subTest(text=text):
+                self.assertNotIn(text, self.html)
 
     def test_retired_offers_and_promises_are_gone(self):
         for text in [
-            'trial',
-            'free',
-            '$49',
+            'free trial',
             '499',
             'no subscription',
             'by text',
@@ -141,6 +227,7 @@ class DownloadCtaTests(SimpleTestCase):
     """One configurable download channel; no URL means no link at all."""
 
     def _home(self, **overrides):
+        overrides.setdefault('SITE_PRICING_PUBLISHED', True)
         with self.settings(**overrides):
             return self.client.get('/', secure=True).content.decode()
 
@@ -162,7 +249,8 @@ class DownloadCtaTests(SimpleTestCase):
         url = 'https://downloads.example.com/seymy'
         html = self._home(SITE_DOWNLOAD_URL=url, SITE_DOWNLOAD_LABEL='Get Seymy')
         self.assertEqual(html.count(f'href="{url}"'), 4)
-        self.assertEqual(html.count('>Get Seymy</a>'), 4)
+        self.assertEqual(html.count('>Get Seymy</a>'), 2)
+        self.assertEqual(html.count('>Discover your Seymy</a>'), 2)  # hero, desktop + mobile
         self.assertNotIn('private pilot', html)
         self.assertIn('class="download-qr"', html)
         self.assertIn('aria-label="QR code to download Seymy"', html)
@@ -179,7 +267,8 @@ class DownloadCtaTests(SimpleTestCase):
 
     def test_blank_label_falls_back_to_a_neutral_label(self):
         html = self._home(SITE_DOWNLOAD_URL='https://downloads.example.com/x', SITE_DOWNLOAD_LABEL='')
-        self.assertEqual(html.count('>Get the Seymy app</a>'), 4)
+        self.assertEqual(html.count('>Get the Seymy app</a>'), 2)
+        self.assertEqual(html.count('>Discover your Seymy</a>'), 2)
 
 
 class LegalPagesTests(SimpleTestCase):
