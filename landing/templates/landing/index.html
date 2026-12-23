@@ -3135,10 +3135,10 @@
       <div class="mx-auto max-w-7xl">
         <div class="founding-card">
           <h2 id="founding-heading" class="founding-title"><span class="hero-blue">FOUNDING</span> <span class="hero-rose">50</span></h2>
-          <p class="founding-price"><span class="hero-rose">{{ founding_price }}</span><span class="founding-price__unit">/month</span></p>
+          <p class="founding-price"><span class="hero-rose">{{ founding_price }}</span><span class="founding-price__unit">/month — No annual commitment.</span></p>
+          <p class="founding-price founding-price--annual"><span class="hero-rose">{{ founding_annual }}</span><span class="founding-price__unit">/year — 2 months free.</span></p>
           <p class="founding-lock"><span class="hero-blue">Your price.</span> <span class="hero-rose">Locked in for life.</span></p>
           <p class="founding-copy">Exclusively for <span class="hero-rose">50 businesses</span> handpicked by <span class="hero-brand">Sey<span class="hero-brand__my">my</span></span>.</p>
-          <p class="founding-copy founding-copy--muted">No annual commitment. All features included.</p>
           <a class="founding-cta" href="mailto:rachid@seymy.com" data-founding-cta>Apply to join the Founding 50.</a>
         </div>
       </div>
@@ -3298,9 +3298,22 @@
                 </span>
               </summary>
               <div class="faq-panel">
-                <p>One plan, every feature included: Founding 50 {{ plans.0.billed }} (by selection), Monthly {{ plans.1.billed }}, Quarterly {{ plans.2.billed }} or Annual {{ plans.3.billed }}.</p>
+                <p>One plan, every feature included: Founding 50 {{ plans.0.billed }} or {{ plans.1.billed }} (by selection), Monthly {{ plans.2.billed }}, Quarterly {{ plans.3.billed }} or Annual {{ plans.4.billed }}.</p>
                 <p>You, the owner, are included, with {{ owner_minutes }} minutes every month. Each additional user is {{ extra_user }} and adds {{ extra_user_minutes }} minutes every month. All minutes are shared across your team.</p>
                 <p>No feature tiers. No setup fee. No activation fee.</p>
+              </div>
+            </details>
+
+            <details class="faq-item group border-b border-line">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left transition-all hover:text-seymy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-seymy">
+                <span class="text-[0.9375rem] font-semibold leading-snug text-navy sm:text-base">What does “locked in for life” mean for the Founding 50?</span>
+                <span class="faq-chevron flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface text-navy-muted" aria-hidden="true">
+                  <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </summary>
+              <div class="faq-panel">
+                <p>Your Founding price is guaranteed for life as long as your subscription stays active. If you cancel on your own, you lose the Founding price for good. If a payment problem is resolved, you keep it.</p>
+                <p>The Founding 50 is open to 50 businesses handpicked by Seymy, not the first 50 to apply.</p>
               </div>
             </details>
 

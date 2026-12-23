@@ -9,6 +9,7 @@ from it too).
 """
 
 FOUNDING_MONTHLY = 99
+FOUNDING_ANNUAL = 990    # Founding 50 annual: 2 months free
 MONTHLY = 179
 QUARTERLY = 477          # billed every quarter
 ANNUAL = 1668            # billed every year
@@ -29,6 +30,8 @@ def pricing_context() -> dict:
     plans = [
         {'key': 'founding', 'name': 'Founding 50', 'note': 'By selection',
          'monthly_eq': money(FOUNDING_MONTHLY), 'billed': f'{money(FOUNDING_MONTHLY)}/month', 'save': ''},
+        {'key': 'founding-annual', 'name': 'Founding 50 Annual', 'note': 'By selection',
+         'monthly_eq': f'${FOUNDING_ANNUAL / 12:.2f}', 'billed': f'{money(FOUNDING_ANNUAL)}/year', 'save': ''},
         {'key': 'monthly', 'name': 'Monthly', 'note': '',
          'monthly_eq': money(MONTHLY), 'billed': f'{money(MONTHLY)}/month', 'save': ''},
         {'key': 'quarterly', 'name': 'Quarterly', 'note': '',
@@ -41,6 +44,7 @@ def pricing_context() -> dict:
     return {
         'plans': plans,
         'founding_price': money(FOUNDING_MONTHLY),
+        'founding_annual': money(FOUNDING_ANNUAL),
         'extra_user': f'{money(EXTRA_USER_MONTHLY)}/month',
         'extra_user_periods': (
             f'{money(EXTRA_USER_MONTHLY)}/month, {money(EXTRA_USER_MONTHLY * 3)}/quarter '

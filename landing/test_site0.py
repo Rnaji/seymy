@@ -90,7 +90,7 @@ class V11ContentTests(SimpleTestCase):
         self.lower = self.html.lower()
 
     def test_v11_prices_are_shown(self):
-        for text in ['$99/month', '$179/month', '$477/quarter', '$1,668/year', '$159', '$139',
+        for text in ['$99/month', '$990/year', '$82.50', '$179/month', '$477/quarter', '$1,668/year', '$159', '$139',
                      'Save $240/year', 'Save $480/year', '$49/month',
                      'Owner included — 300 minutes every month.',
                      'Each additional user — $49/month — +100 minutes every month.',
@@ -103,17 +103,19 @@ class V11ContentTests(SimpleTestCase):
         from . import pricing
         ctx = pricing.pricing_context()
         self.assertEqual([p['billed'] for p in ctx['plans']],
-                         ['$99/month', '$179/month', '$477/quarter', '$1,668/year'])
+                         ['$99/month', '$990/year', '$179/month', '$477/quarter', '$1,668/year'])
         self.assertEqual([e['minutes'] for e in ctx['minutes_examples']], [300, 400, 500, 700])
 
     def test_hero_and_founding_texts(self):
         for text in [
                 'Free to explore. No commitment.', 'Locked in for life.',
-                'Exclusively for', 'No annual commitment. All features included.',
+                'Exclusively for', '— No annual commitment.', '— 2 months free.',
+                'as long as your subscription stays active', 'lose the Founding price for good',
                 'Apply to join the Founding 50.', 'FOUNDING']:
             with self.subTest(text=text):
                 self.assertIn(text, self.html)
-        self.assertNotIn('/month or', self.html)
+        hero = self.html.split('id="hero-heading"')[1].split('</section>')[0]
+        self.assertNotIn('$', hero)
 
     def test_payment_fees_are_in_the_faq_not_in_pricing(self):
         pricing = self.html.split('id="pricing"')[1].split('id="faq"')[0]
@@ -124,7 +126,7 @@ class V11ContentTests(SimpleTestCase):
         self.assertNotIn('1% only on payments', self.html)
 
     def test_retired_commercial_terms_are_gone(self):
-        for text in ['Founding 100', '$990', '$25/', '500 minutes', '500 Miss', '12 months', '12-month',
+        for text in ['Founding 100', '$990/year or', '$25/', '500 minutes', '500 Miss', '12 months', '12-month',
                      'Extra users billed separately', 'carry no Seymy fee']:
             with self.subTest(text=text):
                 self.assertNotIn(text, self.html)
