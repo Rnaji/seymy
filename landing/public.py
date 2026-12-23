@@ -45,7 +45,7 @@ def privacy(request):
 
 
 def terms(request):
-    return render(request, 'landing/legal/terms.html', _legal_context('terms'))
+    return render(request, 'landing/legal/terms.html', {**_legal_context('terms'), **pricing_context()})
 
 
 def sms_test_consent(request):

@@ -280,12 +280,24 @@ class LegalPagesTests(SimpleTestCase):
 
     def test_v11_billing_terms(self):
         html = self.client.get('/terms', secure=True).content.decode()
-        for text in ['$99 per month', '$990 per year', 'There is no free trial.', '$25 per month',
-                     '$250 per year', '500 Miss Seymy call minutes', '1% platform fee',
+        for text in ['$179/month', '$477/quarter', '$1,668/year', '$99/month', '$990/year',
+                     'There is no free trial.', '$49/month', '$147/quarter or $588/year',
+                     '300 minutes each month per Workspace', '100 minutes each month',
+                     'guaranteed for life as long as the subscription remains active',
+                     'A voluntary cancellation permanently ends the Founding price',
+                     'Card payment: no Seymy commission. Stripe fees apply separately.',
+                     'Bank transfer (ACH): 1% processing fee, Stripe fees included.',
                      'carry no Seymy fee', 'does not book appointments',
                      'No Seymy platform fee applies to payments made outside Seymy.']:
             with self.subTest(text=text):
                 self.assertIn(text, html)
+
+    def test_terms_carry_no_retired_commercial_term(self):
+        html = self.client.get('/terms', secure=True).content.decode()
+        for text in ['$25 per month', '$250 per year', '500 Miss Seymy', '1% platform fee',
+                     'Founding 100', '12 months', 'refactur', 'passed on to']:
+            with self.subTest(text=text):
+                self.assertNotIn(text, html)
 
     def test_calls_are_transcribed_not_recorded(self):
         html = self.client.get('/privacy', secure=True).content.decode()
